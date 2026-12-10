@@ -1,135 +1,92 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="viewport.js"></script>
     <meta name="theme-color" content="#0080c0">
-    <meta name="description" content="Taurivan by KosterTI: simulação de engenharia integrada ao FreeCAD, com solvers open source no servidor da sua empresa.">
-    <title>Taurivan — Simulação de engenharia | KosterTI</title>
+    <meta name="description" content="TAURIVAN — The Omniverse Engineering Platform by KosterTI. Engineering Beyond Boundaries. From isolated tools to an AI-native engineering organization.">
+    <title>TAURIVAN — The Omniverse Engineering Platform by KosterTI</title>
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <link rel="stylesheet" href="assets/css/kosterti.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <a class="skip" href="#conteudo">Skip to content</a>
     <header class="topbar">
         <div class="container">
             <div class="row">
-                <a href="index.html" class="brand" aria-label="Taurivan, um produto KosterTI, início">
+                <a href="index.html" class="brand" aria-label="Taurivan, a KosterTI product, home">
                     <img src="assets/img/kosterti-logo.png" alt="KosterTI" width="1001" height="500">
                 </a>
-                <nav class="nav" aria-label="Navegação principal">
+                <nav class="nav" aria-label="Main navigation">
                     <ul class="menu">
-                        <li><a aria-current="page" href="index.html">Início</a></li>
-                        <li><a href="plataforma.html">Plataforma</a></li>
-                        <li><a href="modulos.html">Módulos</a></li>
-                        <li><a href="como-funciona.html">Como funciona</a></li>
-                        <li><a href="requisitos.html">Requisitos</a></li>
-                        <li><a href="perguntas.html">Perguntas</a></li>
-                        <li><a class="ghost" href="contato.html">Contato</a></li>
+                        <li><a aria-current="page" href="index.html">Home</a></li>
+                        <li><a href="video.html">Video</a></li>
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="benefits.html">Benefits</a></li>
+                        <li><a href="maturity-path.html">Maturity Path</a></li>
+                        <li><a href="why-kosterti.html">Why KosterTI?</a></li>
+                        <li><a href="our-story.html">Our Story</a></li>
+                        <li><a href="get-started.html">Get Started</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="https://www.kosterti.com/contato.html" class="ghost contact-link">Contact</a></li>
                     </ul>
+                    <div class="lang" role="group" aria-label="Select language">
+                        <button type="button" data-lang="pt" lang="pt" title="Português" aria-pressed="false">PT</button>
+                        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true" class="active">EN</button>
+                        <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
+                        <button type="button" data-lang="de" lang="de" title="Deutsch" aria-pressed="false">DE</button>
+                    </div>
                 </nav>
-                <button id="hamb" class="hamb" type="button" aria-expanded="false" aria-controls="mobile" aria-label="Abrir menu">
+                <button id="hamb" class="hamb" type="button" aria-expanded="false" aria-controls="mobile" aria-label="Open menu">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                 </button>
             </div>
-            <nav id="mobile" class="mobile-panel" aria-label="Navegação para celular" hidden inert>
-                <div class="mobile-item"><a aria-current="page" href="index.html">Início</a></div>
-                <div class="mobile-item"><a href="plataforma.html">Plataforma</a></div>
-                <div class="mobile-item"><a href="modulos.html">Módulos</a></div>
-                <div class="mobile-item"><a href="como-funciona.html">Como funciona</a></div>
-                <div class="mobile-item"><a href="requisitos.html">Requisitos</a></div>
-                <div class="mobile-item"><a href="perguntas.html">Perguntas</a></div>
-                <div class="mobile-item"><a class="ghost" href="contato.html">Contato</a></div>
+            <nav id="mobile" class="mobile-panel" aria-label="Mobile navigation" hidden inert>
+                <div class="mobile-item"><a aria-current="page" href="index.html">Home</a></div>
+                <div class="mobile-item"><a href="video.html">Video</a></div>
+                <div class="mobile-item"><a href="challenges.html">Challenges</a></div>
+                <div class="mobile-item"><a href="benefits.html">Benefits</a></div>
+                <div class="mobile-item"><a href="maturity-path.html">Maturity Path</a></div>
+                <div class="mobile-item"><a href="why-kosterti.html">Why KosterTI?</a></div>
+                <div class="mobile-item"><a href="our-story.html">Our Story</a></div>
+                <div class="mobile-item"><a href="get-started.html">Get Started</a></div>
+                <div class="mobile-item"><a href="faq.html">FAQ</a></div>
+                <div class="mobile-item"><a href="https://www.kosterti.com/contato.html" class="ghost contact-link">Contact</a></div>
             </nav>
             <div id="backdrop" class="backdrop" hidden></div>
         </div>
     </header>
     <main id="conteudo" class="page-content" tabindex="-1">
-        <section class="hero" aria-label="Apresentação do Taurivan">
+        <section class="hero home-hero" aria-labelledby="hero-title">
             <div class="container">
-                <div id="hero-carousel" class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Conheça a plataforma">
-                    <div class="hero-slides">
-                        <div class="hero-slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 de 3">
-                            <div class="grid two">
-                                <section aria-labelledby="hero-title">
-                                    <p class="release-note">Taurivan 0.1 · Em desenvolvimento</p>
-                                    <h1 id="hero-title"><span>Simulação de engenharia.</span> <span class="gradient">Do CAD ao resultado.</span></h1>
-                                    <div class="muted">
-                                        <p>FreeCAD e solvers open source, integrados no servidor da sua empresa.</p>
-                                        <p>Simule estruturas, transferência de calor, fluidos, antenas e impacto. Modelos, malhas e resultados ficam com você.</p>
-                                        <p>A KosterTI cuida das versões homologadas, das licenças e do suporte.</p>
-                                    </div>
-                                    <div class="features">
-                                        <div class="col"><a class="ghost" href="plataforma.html">Conheça a plataforma</a></div>
-                                        <div class="col"><a class="ghost" href="contato.html">Vamos conversar</a></div>
-                                    </div>
-                                </section>
-                                <aside>
-                                    <div class="card glass hero-image-full"><img src="assets/img/taurivan.svg" alt="Taurivan — Um produto KosterTI" width="616" height="176"></div>
-                                </aside>
-                            </div>
+                <div class="grid two home-hero-grid">
+                    <div class="home-hero-copy">
+                        <div>
+                            <h1 id="hero-title">TAURIVAN</h1>
+                            <p class="hero-subtitle">The Omniverse Engineering Platform by KosterTI.</p>
+                            <p class="hero-slogan">Engineering Beyond Boundaries.</p>
+                            <p class="hero-description">From isolated tools to an AI-native engineering organization.</p>
                         </div>
-                        <div class="hero-slide" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 de 3" inert aria-hidden="true">
-                            <div class="grid two">
-                                <section aria-labelledby="slide-title-2">
-                                    <h1 id="slide-title-2"><span>Do modelo à simulação.</span> <span class="gradient">Sem retrabalho.</span></h1>
-                                    <div class="muted">
-                                        <p>Defina materiais, apoios e cargas no FreeCAD e escolha o workflow da sua análise.</p>
-                                        <p>O Taurivan verifica o modelo e a precisão da malha de cada peça antes de enviar a simulação para a fila do servidor.</p>
-                                        <p>Acompanhe o processamento pelo FreeCAD e receba os resultados ao lado do modelo.</p>
-                                    </div>
-                                    <div class="features">
-                                        <div class="col"><a class="cta" href="como-funciona.html">Veja como funciona</a></div>
-                                        <div class="col"><a class="ghost" href="contato.html">Vamos conversar</a></div>
-                                    </div>
-                                </section>
-                                <aside>
-                                    <div class="card glass hero-image-full"><img src="assets/img/taurivan.svg" alt="Taurivan by KosterTI" width="616" height="176"></div>
-                                </aside>
-                            </div>
-                        </div>
-                        <div class="hero-slide" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 de 3" inert aria-hidden="true">
-                            <div class="grid two">
-                                <section aria-labelledby="slide-title-3">
-                                    <h1 id="slide-title-3"><span>Software livre.</span> <span class="gradient">Suporte KosterTI.</span></h1>
-                                    <div class="muted">
-                                        <p>FreeCAD, Code_Aster, OpenFOAM e openEMS nas versões homologadas pela KosterTI.</p>
-                                        <p>Instale no servidor da empresa, na nuvem ou em uma configuração híbrida, com módulos contratados conforme a sua equipe.</p>
-                                        <p>Licenciamento por usuário nominal, atualizações e suporte no Brasil e na Europa.</p>
-                                    </div>
-                                    <div class="features">
-                                        <div class="col"><a class="cta" href="modulos.html">Explore os módulos</a></div>
-                                        <div class="col"><a class="ghost" href="plataforma.html">Conheça a plataforma</a></div>
-                                    </div>
-                                </section>
-                                <aside>
-                                    <div class="card glass hero-image-full"><img src="assets/img/kosterti-logo.png" alt="KosterTI — Our Passion: HPC | DATA | AI" width="1001" height="500"></div>
-                                </aside>
-                            </div>
+                        <div class="hero-actions">
+                            <a class="cta" href="https://www.kosterti.com/contato.html">Request a demo</a>
                         </div>
                     </div>
-                    <ul class="carousel-dots" role="group" aria-label="Mensagens de apresentação">
-                        <li><button class="carousel-dot active" type="button" aria-label="Mostrar slide 1: Simulação de engenharia" aria-controls="slide-1" aria-pressed="true" data-slide="0"></button></li>
-                        <li><button class="carousel-dot" type="button" aria-label="Mostrar slide 2: Do modelo à simulação" aria-controls="slide-2" aria-pressed="false" data-slide="1"></button></li>
-                        <li><button class="carousel-dot" type="button" aria-label="Mostrar slide 3: Software livre e suporte KosterTI" aria-controls="slide-3" aria-pressed="false" data-slide="2"></button></li>
-                    </ul>
-                    <div class="carousel-nav" role="group" aria-label="Navegação do carrossel">
-                        <button class="carousel-prev" type="button" aria-label="Slide anterior">‹</button>
-                        <button class="carousel-next" type="button" aria-label="Próximo slide">›</button>
+                    <div class="card glass hero-image-full">
+                        <img src="assets/img/taurivan.svg" alt="Taurivan — A KosterTI product" width="616" height="176">
                     </div>
-                    <p class="sr-only" id="carousel-status" aria-live="polite" aria-atomic="true">Slide 1 de 3</p>
                 </div>
             </div>
         </section>
-        <section class="section" aria-labelledby="home-overview-title">
+        <section class="section home-overview-section" aria-labelledby="home-overview-title">
             <div class="container">
-                <div class="section-header"><h2 id="home-overview-title">Simulação de engenharia com a sua infraestrutura</h2></div>
+                <div class="section-header"><h2 id="home-overview-title">Engineering simulation on your infrastructure</h2></div>
                 <div class="contact-info-box product-intro">
-                    <p>O Taurivan conecta o FreeCAD a solvers open source de estrutura, térmica, fluidos, antenas e impacto. O processamento acontece em um servidor Linux da empresa, na nuvem ou em uma configuração híbrida.</p>
-                    <p>Os engenheiros trabalham no FreeCAD das suas estações Windows ou Linux, ou em uma área de trabalho no navegador. A KosterTI integra os componentes e cuida das versões homologadas, das licenças, das atualizações e do suporte.</p>
+                    <p>An open engineering platform designed for extensible workflows and integrations. Processing runs on your company's Linux server, in the cloud, or in a hybrid configuration.</p>
+                    <p>Engineers work on Windows or Linux workstations, or through a browser-based desktop. KosterTI integrates the components and manages validated software versions, licensing, updates, and support.</p>
                 </div>
             </div>
         </section>
@@ -144,42 +101,42 @@
 
       <div class="footer-divider"></div>
 
-      <!-- Endereços -->
+      <!-- Addresses -->
       <div class="footer-col footer-address-block">
-        <img src="assets/img/brasil.png" alt="Brasil" class="footer-flag-large">
+        <img src="assets/img/brasil.png" alt="Brazil" class="footer-flag-large">
         <div class="footer-address-content">
-          <h4>Escritório Região LATAM</h4>
-          <address>Região Metropolitana de São Paulo<br>Brasil</address>
+          <h4>LATAM regional office</h4>
+          <address>Paulínia (SP)<br>Brazil</address>
         </div>
       </div>
 
       <div class="footer-divider"></div>
 
       <div class="footer-col footer-address-block">
-        <img src="assets/img/suica.png" alt="Suíça" class="footer-flag-large">
+        <img src="assets/img/suica.png" alt="Switzerland" class="footer-flag-large">
         <div class="footer-address-content">
-          <h4>Escritório Região EMEA</h4>
-          <address>Região Metropolitana de Zurique<br>Suíça</address>
+          <h4>EMEA regional office</h4>
+          <address>Baar<br>Switzerland</address>
         </div>
       </div>
 
       <div class="footer-divider"></div>
 
-      <!-- Contato -->
+      <!-- Contact -->
       <div class="footer-col">
         <h4>
           <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
             <polyline points="22,6 12,13 2,6"/>
           </svg>
-          <span>Contato</span>
+          <a href="https://www.kosterti.com/contato.html" class="footer-contact-link">Contact</a>
         </h4>
-        <a href="mailto:contact@kosterti.com" class="footer-email">contact@kosterti.com</a>
+        <a href="https://www.kosterti.com/contato.html" class="footer-email">contact@kosterti.com</a>
       </div>
 
       <div class="footer-divider"></div>
 
-      <!-- Redes Sociais -->
+      <!-- Social media -->
       <div class="footer-col footer-social">
         <h4>
           <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -187,7 +144,7 @@
             <line x1="2" y1="12" x2="22" y2="12"/>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
-          <span>Conecte-se</span>
+          <span>Connect with us</span>
         </h4>
         <div class="social-links">
           <a href="https://www.linkedin.com/company/kosterti" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -201,14 +158,13 @@
       </div>
     </div>
 
-    <p class="footer-product-status">Taurivan 0.1 · Em desenvolvimento</p>
-
     <!-- Copyright -->
     <div class="footer-bottom">
-      <p>© <span id="year">2026</span> KosterTI · Taurivan by KosterTI. Todos os direitos reservados. <a href="privacidade.html">Privacidade</a></p>
+      <p>© <span id="year">2026</span> KosterTI Swiss GmbH · Taurivan by KosterTI. All rights reserved.</p>
     </div>
   </div>
 </footer>
+    <script src="i18n.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,11 @@
+(() => {
+if (window.TaurivanViewport?.isShell) return;
+
 const menuButton = document.querySelector('#hamb');
 const navigation = document.querySelector('#mobile');
 const backdrop = document.querySelector('#backdrop');
 const header = document.querySelector('.topbar');
+const { translate, message: localizedMessage } = window.TaurivanI18n;
 
 function closeMenu({ restoreFocus = false } = {}) {
   navigation.classList.remove('open');
@@ -10,7 +14,7 @@ function closeMenu({ restoreFocus = false } = {}) {
   backdrop.classList.remove('show');
   backdrop.hidden = true;
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Abrir menu');
+  menuButton.setAttribute('aria-label', translate('Open menu'));
   if (restoreFocus) menuButton.focus();
 }
 
@@ -25,14 +29,17 @@ menuButton.addEventListener('click', () => {
   navigation.classList.add('open');
   backdrop.classList.add('show');
   menuButton.setAttribute('aria-expanded', 'true');
-  menuButton.setAttribute('aria-label', 'Fechar menu');
+  menuButton.setAttribute('aria-label', translate('Close menu'));
+});
+document.addEventListener('taurivan:languagechange', () => {
+  menuButton.setAttribute('aria-label', translate(navigation.hidden ? 'Open menu' : 'Close menu'));
 });
 navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
 backdrop.addEventListener('click', () => closeMenu({ restoreFocus: true }));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !navigation.hidden) closeMenu({ restoreFocus: true });
 });
-window.matchMedia('(min-width: 768px)').addEventListener('change', event => {
+window.matchMedia('(min-width: 1280px)').addEventListener('change', event => {
   if (event.matches) closeMenu();
 });
 
@@ -43,79 +50,66 @@ function updateHeaderHeight() {
 new ResizeObserver(updateHeaderHeight).observe(header);
 updateHeaderHeight();
 
-const carousel = document.querySelector('#hero-carousel');
-if (carousel) {
-  const track = carousel.querySelector('.hero-slides');
-  const slides = [...carousel.querySelectorAll('.hero-slide')];
-  const dots = [...carousel.querySelectorAll('[data-slide]')];
-  let currentSlide = 0;
+const presentationVideo = document.querySelector('#presentation-video');
+if (presentationVideo) {
+  const placeholder = document.querySelector('#video-placeholder');
+  const status = document.querySelector('#video-status');
 
-  function showSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
-    track.style.transform = `translateX(-${currentSlide * 100}%)`;
-    slides.forEach((slide, i) => {
-      const active = i === currentSlide;
-      slide.inert = !active;
-      slide.setAttribute('aria-hidden', String(!active));
-    });
-    dots.forEach((dot, i) => {
-      const active = i === currentSlide;
-      dot.classList.toggle('active', active);
-      dot.setAttribute('aria-pressed', String(active));
-    });
-    document.querySelector('#carousel-status').textContent = `Slide ${currentSlide + 1} de ${slides.length}`;
+  function showPresentationVideo() {
+    placeholder.hidden = true;
+    presentationVideo.hidden = false;
   }
 
-  dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
-  carousel.querySelector('.carousel-prev').addEventListener('click', () => showSlide(currentSlide - 1));
-  carousel.querySelector('.carousel-next').addEventListener('click', () => showSlide(currentSlide + 1));
-  carousel.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    showSlide(currentSlide + (event.key === 'ArrowRight' ? 1 : -1));
+  presentationVideo.addEventListener('loadedmetadata', showPresentationVideo);
+  presentationVideo.addEventListener('error', () => {
+    presentationVideo.hidden = true;
+    placeholder.hidden = false;
+    localizedMessage(status, 'The video is temporarily unavailable. Please try again later.');
   });
-  let touchStart = null;
-  carousel.addEventListener('touchstart', event => {
-    const touch = event.changedTouches[0];
-    touchStart = { x: touch.clientX, y: touch.clientY };
-  }, { passive: true });
-  carousel.addEventListener('touchend', event => {
-    if (!touchStart) return;
-    const touch = event.changedTouches[0];
-    const deltaX = touchStart.x - touch.clientX;
-    const deltaY = touchStart.y - touch.clientY;
-    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
-      showSlide(currentSlide + (deltaX > 0 ? 1 : -1));
-    }
-    touchStart = null;
-  }, { passive: true });
-  carousel.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 
+  if (presentationVideo.getAttribute('src')) showPresentationVideo();
 }
 
 const contactForm = document.querySelector('#contact-form');
 if (contactForm) {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const formStatus = document.querySelector('#form-status');
+  let submitting = false;
+
   contactForm.addEventListener('submit', async event => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const draft = `Assunto: Interesse no Taurivan\n\n${String(data.get('message')).trim()}\n\nNome: ${String(data.get('name')).trim()}\nE-mail: ${String(data.get('email')).trim()}`;
-    const status = document.querySelector('#form-status');
-    const output = document.querySelector('#draft-output');
-    output.textContent = draft;
-    output.hidden = false;
+    if (submitting || !contactForm.reportValidity()) return;
+    if (contactForm.elements.botcheck.checked) return;
+
+    const formData = new FormData(contactForm);
+    // Keep the visitor on this page when JavaScript handles the submission.
+    formData.delete('redirect');
+    submitting = true;
+    submitButton.disabled = true;
+    contactForm.setAttribute('aria-busy', 'true');
+    localizedMessage(formStatus, 'Submitting your inquiry…');
+
     try {
-      await navigator.clipboard.writeText(draft);
-      status.textContent = 'Mensagem copiada!';
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Submission failed');
+
+      contactForm.reset();
+      localizedMessage(formStatus, 'Thank you. Your inquiry has been submitted successfully.');
     } catch {
-      status.textContent = 'Selecione e copie o texto abaixo.';
-      output.focus();
-      const range = document.createRange();
-      range.selectNodeContents(output);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
+      localizedMessage(formStatus, 'Your inquiry could not be submitted. Please try again or contact contact@kosterti.com.');
+    } finally {
+      submitting = false;
+      submitButton.disabled = false;
+      contactForm.removeAttribute('aria-busy');
     }
   });
 }
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+})();
